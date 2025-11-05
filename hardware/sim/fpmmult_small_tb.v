@@ -71,7 +71,7 @@ module fpmmult_small_tb();
   reg [255:0] MIF_FILE;
   string output_string;
   initial begin
-
+    $readmemh("../../software/bios/bios.hex", `BIOS_PATH.mem, 0, 4095);
     $readmemh("../../software/fpmmult_small/fpmmult.hex", `IMEM_PATH.mem, 0, 16384-1);
     $readmemh("../../software/fpmmult_small/fpmmult.hex", `DMEM_PATH.mem, 0, 16384-1);
 
@@ -80,7 +80,7 @@ module fpmmult_small_tb();
     `endif
     `ifdef IVERILOG
       $dumpfile("fpmmult_small.fst");
-      $dumpvars(0, c_tests_tb);
+      $dumpvars(0, fpmmult_small_tb);
     `endif
 
     rst = 1;
@@ -94,7 +94,7 @@ module fpmmult_small_tb();
     // Delay for some time
     repeat (1000) @(posedge clk);
 
-    repeat (156) fpga_to_host();
+    repeat (148) fpga_to_host();
 
     $display("[TEST] This test multiplies a 4x4 identity matrix (A) by a 4x4 matrix (B) where B[i, j] = j. The result is stored in S");
     $display("[TEST] Expecting result of 41c00000");

@@ -94,7 +94,7 @@ module mmult_small_tb();
     // Delay for some time
     repeat (1000) @(posedge clk);
 
-    repeat (156) fpga_to_host();
+    repeat (149) fpga_to_host();
 
     $display("[TEST] This test multiplies a 4x4 identity matrix (A) by a 4x4 matrix (B) where B[i, j] = j. The result is stored in S");
     $display("[TEST] Expecting result of 00000018");
